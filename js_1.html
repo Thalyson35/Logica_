@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pr-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Exercício 1</title>
+</head>
+<body>
+    <h1> Exercício 1 </h1>
+
+    <script> 
+        var nomeHotel = prompt("Qual o nome do Hotel?");
+alert("O nome do hotel é " + nomeHotel);
+
+var nomeUsuario = prompt("Qual o seu nome?");
+var senha = prompt("Qual a sua senha?");
+
+if (senha == "2678") {
+    alert("Bem vindo ao Hotel " + nomeHotel + ", " + nomeUsuario + ". É um imenso prazer ter você por aqui!");
+    inicio();
+} else {
+    alert("Senha incorreta. Acesso negado.");
+}
+
+function inicio() {
+    var escolha = parseInt(prompt("Selecione uma opção:\n1) Reserva de Quartos\n2) Cadastro de Hóspedes\n3) Sair"));
+
+    switch (escolha) {
+        case 1:
+            reserva_quarto();
+            break;
+        case 2:
+            cadastro_hospedes();
+            break;
+        case 3:
+            sair();
+            break;
+        default:
+            erro();
+            break;
+    }
+}
+
+function reserva_quarto() {
+    alert("Função de Reserva de Quartos em desenvolvimento...");
+    inicio();
+}
+
+function cadastro_hospedes() {
+    alert("Função de Cadastro de Hóspedes em desenvolvimento...");
+    inicio();
+}
+
+
+function erro() {
+    alert("Opção inválida. Por favor, escolha de 1 a 3.");
+    inicio();
+}
+
+function sair() {
+    alert("Muito obrigado e até logo, " + nomeUsuario + ".");
+}
+    </script>
+</body>
+</html>

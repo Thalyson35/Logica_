@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Exercício 5 </title>
+</head>
+<body>
+    <h1> Exercício 5 </h1>
+
+    <script> 
+
+var seuNome = "Cliente";
+var custoPorHoraGarcom = 10.50; // Valor fixo por garçom
+var menuEvento = 1; 
+
+switch (menuEvento) {
+    case 1:
+
+        var qtdGarcons = parseInt(prompt("Qual a quantidade de garçons necessária?"));
+        var totalHoras = parseFloat(prompt("Qual a duração total do evento (em horas)?"));
+
+        var custoTotal = (qtdGarcons * custoPorHoraGarcom) * totalHoras;
+
+        // Exibe o valor calculado na tela
+        document.write("O custo total com a contratação de " + qtdGarcons + " garçons por " + totalHoras + " horas é de: R$ " + custoTotal.toFixed(2) + "<br>");
+
+        // Confirma a reserva
+        var confirma = prompt(seuNome + ", você aceita os valores calculados? (S/N)");
+
+        // Validação da resposta do usuário
+        if (confirma.toUpperCase() === "S" || confirma.toUpperCase() === "SIM") {
+            document.write("Reserva efetuada com sucesso.");
+        } else {
+            document.write("Reserva não efetuada.");
+        }
+        
+        break;
+
+    default:
+        document.write("Opção inválida.");
+        break;
+}
+
+    </script>
+</body>
+</html>

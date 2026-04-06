@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Exercício 4 </title>
+</head>
+<body>
+    <h1> Exercício 4 </h1>
+
+    <script> 
+
+var memoriaHospedes = ""; // String que guardará os nomes
+var contadorHospedes = 0; // Contador manual para limitar a 15
+var continuarMenu = true;
+
+while (continuarMenu) {
+    // Exibe o menu principal
+    var opcao = parseInt(prompt("Selecione uma opção:\n1- Cadastrar\n2- Pesquisar\n3- Sair"));
+
+    switch (opcao) {
+
+        case 1:
+            if (contadorHospedes >= 15) {
+                alert("Máximo de cadastros atingido");
+            } else {
+                var nomeCadastro = prompt("Digite o nome do hóspede:");
+                
+                memoriaHospedes += "," + nomeCadastro + ",";
+                
+                contadorHospedes++; // Incrementa o contador manual
+                alert("Hóspede cadastrado com sucesso!");
+            }
+            break;
+
+        case 2:
+            var nomePesquisa = prompt("Digite o nome do hóspede para pesquisar:");
+            
+            var termoBusca = "," + nomePesquisa + ",";
+
+            // O método .includes() verifica se o texto existe dentro da string de memória
+            if (memoriaHospedes.includes(termoBusca)) {
+                alert("Hóspede " + nomePesquisa + " foi encontrado");
+            } else {
+                alert("Hóspede não encontrado");
+            }
+            break;
+
+        case 3:
+            alert("Saindo do programa...");
+            continuarMenu = false;
+            break;
+
+        default:
+            alert("Opção inválida.");
+            break;
+    }
+}
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Exercício 9 </title>
+</head>
+<body>
+    <h1> Exercício 9 </h1>
+
+    <script> 
+var seuNome = "Cliente";
+var litrosTanque = 42;
+
+
+var alcoolWayne = parseFloat(prompt("Qual o valor do álcool no posto Wayne Oil?"));
+var gasolinaWayne = parseFloat(prompt("Qual o valor da gasolina no posto Wayne Oil?"));
+
+
+var alcoolStark = parseFloat(prompt("Qual o valor do álcool no posto Stark Petrol?"));
+var gasolinaStark = parseFloat(prompt("Qual o valor da gasolina no posto Stark Petrol?"));
+
+// Verificamos qual combustível compensa mais em cada posto individualmente
+var melhorCombustivelWayne, precoFinalWayne;
+var melhorCombustivelStark, precoFinalStark;
+
+// Avaliação Wayne Oil (Álcool deve ser <= 70% da gasolina)
+if (alcoolWayne <= (gasolinaWayne * 0.7)) {
+    melhorCombustivelWayne = "álcool";
+    precoFinalWayne = alcoolWayne * litrosTanque;
+} else {
+    melhorCombustivelWayne = "gasolina";
+    precoFinalWayne = gasolinaWayne * litrosTanque;
+}
+
+// Avaliação Stark Petrol
+if (alcoolStark <= (gasolinaStark * 0.7)) {
+    melhorCombustivelStark = "álcool";
+    precoFinalStark = alcoolStark * litrosTanque;
+} else {
+    melhorCombustivelStark = "gasolina";
+    precoFinalStark = gasolinaStark * litrosTanque;
+}
+
+// Comparação final entre os dois postos
+if (precoFinalWayne <= precoFinalStark) {
+    document.write(seuNome + ", é mais barato abastecer com " + melhorCombustivelWayne + " no posto Wayne Oil.");
+} else {
+    document.write(seuNome + ", é mais barato abastecer com " + melhorCombustivelStark + " no posto Stark Petrol.");
+}
+    </script>
+</body>
+</html>

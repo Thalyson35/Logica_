@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Exercício 3 </title>
+</head>
+<body>
+    <h1> Exercício 3 </h1>
+
+    <script> 
+var nome = "Thalyson";
+var valorDiaria = parseFloat(prompt("Qual o valor padrão da diária?"));
+
+// Variáveis de controle (contadores e acumuladores)
+var gratuidades = 0;
+var meiaEntrada = 0;
+var valorTotal = 0;
+
+// O programa rodará dentro deste laço até que o usuário digite "PARE"
+while (true) {
+    
+    var nomeHospede = prompt("Qual o nome do hóspede? (Ou digite 'PARE' para encerrar)");
+
+    // Verifica se o usuário quer parar o programa agora
+    if (nomeHospede.toUpperCase() === "PARE") {
+        break; 
+    }
+
+    var idadeHospede = parseInt(prompt("Qual a idade do hóspede?"));
+
+    if (idadeHospede < 6) {
+        // Menos de 6 anos (Gratuidade)
+        document.write(nomeHospede + " possui gratuidade<br>");
+        gratuidades++;
+
+    } else if (idadeHospede > 60) {
+        // Mais de 60 anos (Meia entrada)
+        document.write(nomeHospede + " paga meia<br>");
+        meiaEntrada++;
+        valorTotal += (valorDiaria / 2);
+
+    } else {
+        // CASO C: Idade padrão (Paga inteira)
+        valorTotal += valorDiaria;
+    }
+}
+
+document.write("Quantidade de gratuidades: " + gratuidades + "<br>");
+document.write("Quantidade de meia hospedagen: " + meiaEntrada + "<br>");
+document.write("Valor total a pagar: R$ " + valorTotal);
+    </script>
+</body>
+</html>

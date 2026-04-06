@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Exercício 8 </title>
+</head>
+<body>
+    <h1> Exercício 8 </h1>
+
+    <script> 
+
+var seuNome = "Thalyson";
+var menuRestaurante = 1;
+
+switch (menuRestaurante) {
+    case 1:
+        // Entrada de dados
+        var diaSemana = prompt("Qual o dia do seu evento? (ex: segunda, sabado)");
+        var horaEvento = parseInt(prompt("Qual a hora do seu evento? (apenas o número da hora)"));
+        
+        var disponivel = false;
+
+        // Verificação de Regras de Horário
+        // Dias de semana: segunda a sexta (7h às 23h)
+        if (diaSemana === "segunda" || diaSemana === "terca" || diaSemana === "quarta" || diaSemana === "quinta" || diaSemana === "sexta") {
+            if (horaEvento >= 7 && horaEvento <= 23) {
+                disponivel = true;
+            }
+        } 
+        // Final de semana: sabado e domingo (7h às 15h)
+        else if (diaSemana === "sabado" || diaSemana === "domingo") {
+            if (horaEvento >= 7 && horaEvento <= 15) {
+                disponivel = true;
+            }
+        }
+
+        // Processamento da Reserva
+        if (disponivel) {
+            var nomeEmpresa = prompt("Qual o nome da empresa?");
+            
+            // Exibição do sucesso da reserva
+            document.write("Restaurante reservado para " + nomeEmpresa + ". " + diaSemana + " às " + horaEvento + "hs.");
+        } else {
+            // Caso não atenda aos critérios de dia/hora
+            document.write("Restaurante indisponível");
+        }
+        
+        break;
+
+    default:
+        document.write("Opção inválida.");
+        break;
+}
+
+    </script>
+</body>
+</html>

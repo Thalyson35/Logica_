@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Exercício 7 </title>
+</head>
+<body>
+    <h1> Exercício 7 </h1>
+
+    <script>
+var nome = "Cliente";
+var menuAuditorio = 1;
+
+switch (menuAuditorio) {
+    case 1:
+        // Entrada de dados 
+        var numConvidados = parseInt(prompt("Qual o número de convidados para o seu evento?"));
+
+        // Validação da capacidade do auditório 
+        if (numConvidados > 350 || numConvidados < 0) {
+            document.write("Quantidade de convidados superior à capacidade máxima");
+            break; 
+        }
+
+        // Seleção do auditório 
+        var auditorioEscolhido = "";
+        var mensagemCadeiras = "";
+
+        // Lógica do Auditório laranja (Até 220 lugares)
+        if (numConvidados <= 220) {
+            auditorioEscolhido = "Laranja";
+            
+            if (numConvidados > 150) {
+                var extras = numConvidados - 150;
+                mensagemCadeiras = " (inclua mais " + extras + " cadeiras)";
+            }
+            
+            document.write("Use o auditório " + auditorioEscolhido + mensagemCadeiras + "<br>");
+        } 
+        // Lógica do Auditório Colorado (De 221 a 350 lugares)
+        else {
+            auditorioEscolhido = "Colorado";
+            document.write("Use o auditório " + auditorioEscolhido + "<br>");
+        }
+
+        // 4. CONFIRMAÇÃO DA RESERVA (Exemplos 2 e 3)
+        var confirma = prompt("Gostaria de efetuar a reserva? S/N");
+
+        if (confirma.toUpperCase() === "S") {
+            document.write(nome + ", reserva efetuada com sucesso.");
+        } else {
+            document.write(nome + ", reserva não efetuada.");
+        }
+
+        break;
+
+    default:
+        document.write("Opção inválida.");
+        break;
+}
+    </script>
+</body>
+</html>
